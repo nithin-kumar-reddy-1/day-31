@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>innerHTML, textContent, innerText Tasks</title>
+  <style>
+    .hidden { display: none; }
+    .error-msg { color: red; }
+    #line-breaks { white-space: pre-line; }
+  </style>
+</head>
+<body>
+
+  <!-- Task Elements -->
+  <div id="info"></div> <!-- Task 1 -->
+  <p id="description"></p> <!-- Task 2 -->
+  <div id="image-container"></div> <!-- Task 3 -->
+  <div id="list-container"></div> <!-- Task 4 -->
+  <div id="main"><p>Original content</p></div> <!-- Task 5 -->
+  <div id="card"></div> <!-- Task 6 -->
+  <div id="table-container"></div> <!-- Task 7 -->
+  <div id="clear-me"><p>Clear this content</p></div> <!-- Task 8 -->
+  <section id="button-section"></section> <!-- Task 9 -->
+  <span id="styled-span">Old text</span> <!-- Task 10 -->
+
+  <p id="para-log">Logging this paragraph text.</p> <!-- Task 11 -->
+  <h1 id="heading"></h1> <!-- Task 12 -->
+  <span class="score"></span> <!-- Task 13 -->
+  <input type="text" id="char-input" placeholder="Type here..." />
+  <p id="char-count"></p> <!-- Task 14 -->
+  <div id="strip-html"><b>Bold text</b> and <i>italic text</i></div> <!-- Task 15 -->
+  <pre id="raw-html"></pre> <!-- Task 16 -->
+  <p class="note">This is important</p>
+  <p class="note">Another note</p> <!-- Task 17 -->
+  <p id="greeting"></p> <!-- Task 18 -->
+  <p id="object-string"></p> <!-- Task 19 -->
+  <div id="multi-child">
+    <p>Line one</p>
+    <p>Line two</p>
+  </div> <!-- Task 20 -->
+
+  <h2 id="heading-with-hidden">Visible <span class="hidden">Hidden</span> Text</h2> <!-- Task 21 -->
+  <button id="myButton">Old Label</button> <!-- Task 22 -->
+  <div id="line-breaks"></div> <!-- Task 23 -->
+  <input type="text" id="user-input" placeholder="Enter text" />
+  <div id="display-input"></div> <!-- Task 24 -->
+  <div id="timestamp"></div> <!-- Task 25 -->
+  <div id="clock"></div> <!-- Task 26 -->
+  <h2 id="loading-text">Original Heading</h2> <!-- Task 27 -->
+  <div class="error-msg">Old error</div> <!-- Task 28 -->
+  <div id="compare">
+    <b>Bold</b> and <i>Italic</i>
+  </div> <!-- Task 29 -->
+  <div id="append-text"></div> <!-- Task 30 -->
+
+  <script>
+    // Tasks Using innerHTML (1–10)
+    document.getElementById('info').innerHTML = 'Welcome <strong>Guest</strong>'; // Task 1
+    document.getElementById('description').innerHTML = '<p>This is a <em>new</em> paragraph.</p>'; // Task 2
+    document.getElementById('image-container').innerHTML = '<img src="https://via.placeholder.com/150" alt="Placeholder Image">'; // Task 3
+    document.getElementById('list-container').innerHTML = '<ul><li>Item 1</li><li>Item 2</li></ul>'; // Task 4
+    document.getElementById('main').innerHTML += '<p>Appended paragraph</p>'; // Task 5
+    document.getElementById('card').innerHTML = `
+      <div class="card">
+        <h3>Card Title</h3>
+        <button>Click Here</button>
+      </div>`; // Task 6
+    document.getElementById('table-container').innerHTML = `
+      <table border="1">
+        <tr><td>1</td><td>2</td></tr>
+        <tr><td>3</td><td>4</td></tr>
+      </table>`; // Task 7
+    document.getElementById('clear-me').innerHTML = ''; // Task 8
+    document.getElementById('button-section').innerHTML = '<button>Click Me!</button>'; // Task 9
+    document.getElementById('styled-span').innerHTML = '<strong style="color: green;">Updated Text</strong>'; // Task 10
+
+    // Tasks Using textContent (11–20)
+    console.log(document.getElementById('para-log').textContent); // Task 11
+    document.getElementById('heading').textContent = 'Hello, User!'; // Task 12
+    document.querySelector('.score').textContent = 'Score: 42'; // Task 13
+    document.getElementById('char-input').addEventListener('input', function () {
+      document.getElementById('char-count').textContent = 'Characters: ' + this.value.length;
+    }); // Task 14
+    document.getElementById('strip-html').textContent = document.getElementById('strip-html').textContent; // Task 15
+    document.getElementById('raw-html').textContent = '<h1>Heading</h1>'; // Task 16
+    document.querySelectorAll('.note').forEach(note => {
+      note.textContent = 'NOTE: ' + note.textContent;
+    }); // Task 17
+    let username = 'John';
+    document.getElementById('greeting').textContent = `Good morning, ${username}`; // Task 18
+    let userObj = { name: 'Alice', age: 30 };
+    document.getElementById('object-string').textContent = JSON.stringify(userObj); // Task 19
+    console.log(document.getElementById('multi-child').textContent); // Task 20
+
+    // Tasks Using innerText (21–30)
+    console.log('innerText:', document.getElementById('heading-with-hidden').innerText); // Task 21
+    console.log('textContent:', document.getElementById('heading-with-hidden').textContent);
+    document.getElementById('myButton').innerText = 'New Label'; // Task 22
+    document.getElementById('line-breaks').innerText = 'Line 1\nLine 2\nLine 3'; // Task 23
+    document.getElementById('user-input').addEventListener('input', function () {
+      document.getElementById('display-input').innerText = this.value;
+    }); // Task 24
+    let time = new Date().toLocaleTimeString();
+    document.getElementById('timestamp').innerText = `Updated at ${time}`; // Task 25
+    setInterval(() => {
+      document.getElementById('clock').innerText = new Date().toLocaleTimeString();
+    }, 1000); // Task 26
+    let loadingText = document.getElementById('loading-text');
+    loadingText.innerText = 'Loading...'; // Task 27
+    setTimeout(() => loadingText.innerText = 'Loaded Content!', 2000);
+    document.querySelector('.error-msg').innerText = 'Please enter a valid email.'; // Task 28
+    let compare = document.getElementById('compare');
+    console.log('innerText:', compare.innerText);
+    console.log('innerHTML:', compare.innerHTML); // Task 29
+    let appendDiv = document.getElementById('append-text');
+    appendDiv.innerText += 'Line 1\n';
+    appendDiv.innerText += 'Line 2\n';
+    appendDiv.innerText += 'Line 3'; // Task 30
+  </script>
+
+</body>
+</html>
